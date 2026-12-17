@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STREAMING UNIVERSE</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#09090f;color:white;
+font-family:Arial,sans-serif;
+}
+#intro{
+position:fixed;inset:0;background:#08080f;
+z-index:10;display:flex;align-items:center;
+justify-content:center;flex-direction:column;
+animation:hide 1s ease 3s forwards;
+pointer-events:none;
+}
+#intro h1{
+font-size:clamp(30px,8vw,65px);
+letter-spacing:5px;
+background:linear-gradient(90deg,#9d4edd,#fff,#e040fb);
+background-clip:text;color:transparent;
+animation:appear 1.5s ease both;
+}
+#intro p{color:#aaa}
+.loader{width:160px;height:3px;background:#282238}
+.loader:after{
+content:"";display:block;width:0;height:100%;
+background:#bc5aff;animation:load 2s ease forwards;
+}
+@keyframes appear{
+from{opacity:0;transform:translateY(25px);filter:blur(8px)}
+to{opacity:1;transform:none;filter:blur(0)}
+}
+@keyframes load{to{width:100%}}
+@keyframes hide{to{opacity:0;visibility:hidden}}
+header{text-align:center;padding:35px 15px}
+header h1{color:#c77dff;font-size:32px}
+header p{color:#999}
+.warning{
+margin:15px;padding:17px;border:1px solid #744b27;
+background:#25190f;border-radius:12px;color:#ffcf91;
+}
+.search{
+display:block;width:90%;max-width:500px;
+margin:20px auto;padding:15px;border-radius:12px;
+border:1px solid #393044;background:#171421;color:white;
+}
+h2{padding:10px 20px}
+.grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:15px;padding:15px;
+}
+.card{
+background:#171522;border:1px solid #30253e;
+border-radius:16px;padding:20px;transition:.3s;
+}
+.card:hover{
+transform:translateY(-5px);
+border-color:#bb65ff;
+box-shadow:0 8px 30px #a855f733;
+}
+.card h3{font-size:21px}
+.card p{color:#aaa;font-size:13px;overflow-wrap:anywhere}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{
+padding:12px 14px;border:0;border-radius:9px;
+cursor:pointer;color:white;background:#7536b6;
+}
+.copy{background:#303044}
+.teleport{background:#7536b6}
+button:hover{filter:brightness(1.3)}
+footer{text-align:center;color:#777;padding:30px}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+<h1>STREAMING UNIVERSE</h1>
+<p>TON UNIVERS DE STREAMING</p>
+<div class="loader"></div>
+</div>
+
+<header>
+<h1>🌌 STREAMING UNIVERSE</h1>
+<p>Tous tes liens au même endroit.</p>
+</header>
+
+<div class="warning">
+⚠️ <b>ATTENTION :</b><br>
+Quand vous cliquez sur une publicité, n'acceptez rien.
+Ne téléchargez aucun fichier suspect et fermez les fenêtres douteuses.
+</div>
+
+<input class="search" id="search"
+placeholder="🔎 Rechercher un site..."
+oninput="render()">
+
+<h2>🔥 Nos plateformes</h2>
+<div class="grid" id="catalog"></div>
+
+<footer>STREAMING UNIVERSE © 2026</footer>
+
+<script>
+const sites=[
+{name:"SkyStream",url:"https://skystream.fun/"},
+{name:"Netra",url:"https://netra.cc/"},
+{name:"MetaFlix",url:"https://metaflix.fr/"},
+{name:"Mewdew",url:"https://mewdew.com/"}
+];
+
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+
+const filtered=sites.filter(s=>
+s.name.toLowerCase().includes(q)
+);
+
+document.getElementById("catalog").innerHTML=
+filtered.map((s,i)=>`
+<div class="card">
+<h3>🎬 ${s.name}</h3>
+<p>${s.url}</p>
+<div class="actions">
+<button class="teleport" onclick="teleport(${i})">
+🚀 TÉLÉPORTER
+</button>
+<button class="copy" onclick="copyLink(${i})">
+📋 COPIER
+</button>
+</div>
+</div>
+`).join("")||"<p>Aucun site trouvé.</p>";
+}
+
+function teleport(i){
+const url=sites[i].url;
+window.open(url,"_blank","noopener,noreferrer");
+}
+
+async function copyLink(i){
+const url=sites[i].url;
+try{
+await navigator.clipboard.writeText(url);
+alert("✅ Lien copié !");
+}catch(e){
+const input=document.createElement("textarea");
+input.value=url;
+document.body.appendChild(input);
+input.select();
+document.execCommand("copy");
+input.remove();
+alert("✅ Lien copié !");
+}
+}
+
+render();
+</script>
+
+</body>
+</html>
